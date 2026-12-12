@@ -1,2 +1,6 @@
-# tester
-print Hello World
+set x 5
+print $x
+print hello
+print $y
+set x 9
+print $x
