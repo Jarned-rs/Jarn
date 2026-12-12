@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #if arguments entered when running the script is 0, quit the program
 if [[ $# -lt 1 ]]; then
-    echo "usage: ./jarn.sh <name>" >&2
+    echo "usage: ./jarn.sh <file>" >&2
     exit 1
 fi
 
@@ -17,6 +17,19 @@ fi
 count=0
 while IFS= read -r line; do
     count=$((count + 1))
-    echo "$count: [$line]"
-done < $file
+    #printing
+    read -r cmd args <<< "$line"
+    #making the print function
+    case "$cmd" in
+        print) 
+            echo "$args"
+            ;;
+        ""|"#"*)
+            ;;
+        *)
+            echo "unknown command: $cmd" >&2
+            ;;
+    esac
+done < "$file"
+
 
