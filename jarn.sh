@@ -52,10 +52,16 @@ while IFS= read -r line; do
             ;;
         set)
             read -r name value <<<"$args"
+            if [[ -z $name || -z $value ]]; then
+                fail "invalid variable declaration"
+            fi
             vars[$name]="$value"
             ;;
         add|sub)
             read -r name amount <<<"$args"
+            if [[ -z name ]]; then
+                fail "invalid variable"
+            fi
             if [[ ! -v vars[$name] ]]; then
                 fail "unknown variable: $name"
             else
@@ -69,7 +75,7 @@ while IFS= read -r line; do
                         fi
                         vars[$name]="$new"
                     else
-                        fail variable $name is not a number"
+                        fail "variable $name is not a number"
                     fi
                 else
                     fail "not a number: $amount"
