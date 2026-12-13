@@ -1,8 +1,4 @@
 #test 2
-set 
-set x
-add
-print $
 set x 5
 add x 2
 print $x
