@@ -1,0 +1,7 @@
+set x 5
+add x 2
+print $x
+sub x 10
+print $x
+add y 1
+print hello

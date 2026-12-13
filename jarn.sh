@@ -31,7 +31,7 @@ while IFS= read -r line; do
         if [[ ${args:0:1} == "$" ]]; then
             name="${args:1}"
             if [[ -v vars[$name] ]]; then
-                echo ${vars[$name]}
+                echo "${vars[$name]}"
             else
                 echo "unknown variable: $name" >&2
             fi
@@ -44,6 +44,20 @@ while IFS= read -r line; do
         set)
             read -r name value <<<"$args"
             vars[$name]="$value"
+            ;;
+        add|sub)
+            read -r name amount <<<"$args"
+            if [[ ! -v vars[$name] ]]; then
+                echo "unknown variable: $name" >&2
+            else
+                current="${vars[$name]}"
+                if [[ $cmd == "add" ]]; then
+                    new=$((current + amount))
+                else
+                    new=$((current-amount))
+                fi
+                vars[$name]="$new"
+            fi
             ;;
 
         *)
