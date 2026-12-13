@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-#run command: ./jarn.sh tester.jarn
+#run command: ./jarn.sh vars.jarn
 
 #if arguments entered when running the script is 0, quit the program
 if [[ $# -lt 1 ]]; then
@@ -16,8 +16,17 @@ if [[ ! -f "$file" ]]; then
     exit 1
 fi
 
+#defining a universal fail function
+fail () {
+    echo "error: line $count: $1" >&2
+    exit 1
+}
+
 #saving variables in an associative array(ps hashtable)
 declare -A vars
+
+#a regex for numbers to be added/subtracted
+num_re='^-?[0-9]+$'
 
 #reading a file
 count=0
@@ -33,7 +42,7 @@ while IFS= read -r line; do
             if [[ -v vars[$name] ]]; then
                 echo "${vars[$name]}"
             else
-                echo "unknown variable: $name" >&2
+                fail "unknown variable: $name"
             fi
         else
             echo "$args"
@@ -48,20 +57,28 @@ while IFS= read -r line; do
         add|sub)
             read -r name amount <<<"$args"
             if [[ ! -v vars[$name] ]]; then
-                echo "unknown variable: $name" >&2
+                fail "unknown variable: $name"
             else
                 current="${vars[$name]}"
-                if [[ $cmd == "add" ]]; then
-                    new=$((current + amount))
+                if [[ "$amount" =~ $num_re ]]; then
+                    if [[ "$current" =~ $num_re ]]; then
+                        if [[ $cmd == "add" ]]; then
+                            new=$((current + amount))
+                        else
+                            new=$((current-amount))
+                        fi
+                        vars[$name]="$new"
+                    else
+                        fail variable $name is not a number"
+                    fi
                 else
-                    new=$((current-amount))
+                    fail "not a number: $amount"
                 fi
-                vars[$name]="$new"
             fi
             ;;
 
         *)
-            echo "unknown command: $cmd" >&2
+            fail "unknown command: $cmd"
             ;;
     esac
 done < "$file"
