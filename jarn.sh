@@ -27,6 +27,8 @@ declare -A vars
 
 #a regex for numbers to be added/subtracted
 num_re='^-?[0-9]+$'
+#a regex for no. loops
+int_re='^[0-9]+$'
 
 #saving the code into an array
 mapfile -t program < "$file"
@@ -44,10 +46,14 @@ run () {
     local amount
     local current
     local new
+    local j
+    local end_at
+    local word
+    local n
+    local r
     for (( i = first; i <= last; i++ )); do
         count=$((i+1))
         line="${program[i]}"
-        count=$((count + 1))
         #printing
         read -r cmd args <<< "$line"
         #making the print function
@@ -98,7 +104,29 @@ run () {
                     fi
                 fi
                 ;;
+            repeat)
+                read -r n _ <<<"$args"
+                if [[ ! $n =~ $int_re ]]; then
+                    fail "Invalid number entered"
+                else
+                    end_at=-1
+                    for (( j = i + 1; j <= last; j++ )); do
+                        read -r word _ <<<"${program[j]}"
+                        if [[ $word == "end" ]]; then
+                            end_at=$j
+                            break
+                        fi
+                    done
+                fi
+                if [[ $end_at -eq -1 ]]; then
+                    fail "loop has no matching end"
+                fi
+                for (( r = 0; n - 1; r++ )); then
+                    run $((i + 1)) $((end_at -1))
+                done
+                i="$end_at"
 
+            ;;
             *)
                 fail "unknown command: $cmd"
                 ;;

@@ -2,3 +2,6 @@
 set x 5
 add x 2
 print $x
+repeat 2
+print Hello Jason
+end
