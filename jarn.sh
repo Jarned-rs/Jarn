@@ -24,7 +24,8 @@ fail () {
 
 #finding the value of ____ to be used in selection
 value_of () {
-    if [[ ${0:1} == "$" ]]; then
+    local name
+    if [[ ${1:0:1} == "$" ]]; then
         name=${1:1}
         if [[ -z "$name" || -z "${vars[$name]+_}" ]]; then
             fail "unknown variable $name"
@@ -34,6 +35,30 @@ value_of () {
     else
         result=$1
     fi
+}
+
+#find end function to allow multiple repeats/ifs within one repeat/if
+find_end () {
+    local start="$1" last="$2"
+    local j
+    local word
+    local depth=1
+    end_at=-1
+    for (( j = start + 1; j <= last; j++ )); do
+        read -r word _ <<<"${program[$j]}"
+        case "$word" in
+            repeat|if)
+                depth=$((depth + 1))
+            ;;
+            end)
+                depth=$((depth - 1))
+            ;;
+        esac
+        if [[ $depth -eq 0 ]]; then
+            end_at=$j
+            break
+        fi
+    done
 }
 
 #saving variables in an associative array(ps hashtable)
@@ -128,16 +153,8 @@ run () {
                 read -r n _ <<<"$args"
                 if [[ ! $n =~ $int_re ]]; then
                     fail "Invalid number entered"
-                else
-                    end_at=-1
-                    for (( j = i + 1; j <= last; j++ )); do
-                        read -r word _ <<<"${program[j]}"
-                        if [[ $word == "end" ]]; then
-                            end_at=$j
-                            break
-                        fi
-                    done
                 fi
+                find_end "$i" "$last"
                 if [[ $end_at -eq -1 ]]; then
                     fail "loop has no matching end"
                 fi
@@ -155,14 +172,7 @@ run () {
                 if [[ ! $op == "==" ]]; then 
                     fail "Selection needs <a> == <b>"
                 fi
-                end_at=-1
-                    for (( j = i + 1; j <= last; j++ )); do
-                        read -r word _ <<<"${program[j]}"
-                        if [[ $word == "end" ]]; then
-                            end_at=$j
-                            break
-                        fi
-                    done
+                find_end "$i" "$last"
                 if [[ end_at -eq -1 ]]; then
                     fail "if has no end"
                 fi
