@@ -185,6 +185,16 @@ run () {
                 fi
                 i=$end_at
             ;;
+            ask)
+                name=${args:0}
+                if [[ -z $name ]]; then
+                    fail "usage, ask <name>"
+                fi
+                if ! read -r -p "$name? " input; then
+                    fail "no input"
+                fi
+                vars[$name]="$input"
+            ;;
             *)
                 fail "unknown command: $cmd"
                 ;;
