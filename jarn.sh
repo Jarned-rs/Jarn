@@ -22,6 +22,20 @@ fail () {
     exit 1
 }
 
+#finding the value of ____ to be used in selection
+value_of () {
+    if [[ ${0:1} == "$" ]]; then
+        name=${1:1}
+        if [[ -z "$name" || -z "${vars[$name]+_}" ]]; then
+            fail "unknown variable $name"
+        else
+            result=${vars[$name]}
+        fi
+    else
+        result=$1
+    fi
+}
+
 #saving variables in an associative array(ps hashtable)
 declare -A vars
 
@@ -51,6 +65,12 @@ run () {
     local word
     local n
     local r
+    local left
+    local right
+    local a
+    local op
+    local b
+    local name
     for (( i = first; i <= last; i++ )); do
         count=$((i+1))
         line="${program[i]}"
@@ -126,6 +146,34 @@ run () {
                 done
                 i="$end_at"
 
+            ;;
+            end)
+                fail "unexpected end"
+            ;;
+            if)
+                read -r left op right _ <<<"$args"
+                if [[ ! $op == "==" ]]; then 
+                    fail "Selection needs <a> == <b>"
+                fi
+                end_at=-1
+                    for (( j = i + 1; j <= last; j++ )); do
+                        read -r word _ <<<"${program[j]}"
+                        if [[ $word == "end" ]]; then
+                            end_at=$j
+                            break
+                        fi
+                    done
+                if [[ end_at -eq -1 ]]; then
+                    fail "if has no end"
+                fi
+                value_of "$left"
+                a=$result
+                value_of "$right"
+                b=$result
+                if [[ "$a" == "$b" ]]; then
+                    run $((i + 1)) $((end_at -1))
+                fi
+                i=$end_at
             ;;
             *)
                 fail "unknown command: $cmd"

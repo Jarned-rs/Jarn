@@ -1,6 +1,21 @@
-set x 0
-repeat 3
-    add x 2
-    print $x
+set x 5
+if $x == 5
+    print five
 end
+
+set y 4
+if $y == 4
+    print four
+end
+
+if 5 == 5
+    print this is wrong
+end
+
+set total 0
+repeat 3
+    add total 2
+    print $total
+end
+
 print done
