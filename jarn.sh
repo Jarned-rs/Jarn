@@ -121,7 +121,7 @@ run () {
                 if [[ $end_at -eq -1 ]]; then
                     fail "loop has no matching end"
                 fi
-                for (( r = 0; n - 1; r++ )); then
+                for (( r = 0; r < n; r++ )); do
                     run $((i + 1)) $((end_at -1))
                 done
                 i="$end_at"
