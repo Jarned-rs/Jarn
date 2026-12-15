@@ -61,6 +61,32 @@ find_end () {
     done
 }
 
+#find_else function to make allow "else"
+find_else () {
+    local start="$1" stop="$2"
+    local j
+    local word
+    local depth="1"
+    else_at="-1"
+    for (( j = start + 1; j <= last; j++ )); do
+        read -r word _ <<<"${program[$j]}"
+        case $word in
+            repeat|if)
+                depth=$((depth + 1))
+            ;;
+            end)
+                depth=$((depth - 1))
+            ;;
+            else)
+                if [[ $depth -eq 1 ]]; then
+                    else_at=$j
+                    break
+                fi
+            ;;
+        esac
+    done
+}
+
 #saving variables in an associative array(ps hashtable)
 declare -A vars
 
@@ -96,6 +122,9 @@ run () {
     local op
     local b
     local name
+    local else_at
+    local then_last
+    local matched
     for (( i = first; i <= last; i++ )); do
         count=$((i+1))
         line="${program[i]}"
@@ -169,8 +198,8 @@ run () {
             ;;
             if)
                 read -r left op right _ <<<"$args"
-                if [[ ! $op == "==" ]]; then 
-                    fail "Selection needs <a> == <b>"
+                if [[ ! $op == "==" && "$op" =! "!=" ]]; then 
+                    fail "Selection needs <a> == <b> or <a> != <b>"
                 fi
                 find_end "$i" "$last"
                 if [[ end_at -eq -1 ]]; then
@@ -180,8 +209,15 @@ run () {
                 a=$result
                 value_of "$right"
                 b=$result
-                if [[ "$a" == "$b" ]]; then
-                    run $((i + 1)) $((end_at -1))
+                find_else "$i" $((end_at - 1))
+                then_last=$((end_at - 1))
+                if [[ $else_at -ne -1 ]]; then
+                    then_last=$((else_at - 1))
+                fi
+                if [[ $matched == "yes" ]]; then
+                    run $(($i + 1)) "$then_last"
+                elif [[ $else_at -ne -1 ]]; then
+                    run $(($else_at + 1)) $((end_at - 1))
                 fi
                 i=$end_at
             ;;
@@ -194,6 +230,9 @@ run () {
                     fail "no input"
                 fi
                 vars[$name]="$input"
+            ;;
+            else)
+                fail "unexpected if in statement"
             ;;
             *)
                 fail "unknown command: $cmd"
