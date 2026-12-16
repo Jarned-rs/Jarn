@@ -68,7 +68,7 @@ find_else () {
     local word
     local depth="1"
     else_at="-1"
-    for (( j = start + 1; j <= last; j++ )); do
+    for (( j = start + 1; j <= stop; j++ )); do
         read -r word _ <<<"${program[$j]}"
         case $word in
             repeat|if)
@@ -125,6 +125,7 @@ run () {
     local else_at
     local then_last
     local matched
+    local input
     for (( i = first; i <= last; i++ )); do
         count=$((i+1))
         line="${program[i]}"
@@ -198,7 +199,7 @@ run () {
             ;;
             if)
                 read -r left op right _ <<<"$args"
-                if [[ ! $op == "==" && "$op" =! "!=" ]]; then 
+                if [[ "$op" != "==" && "$op" != "!=" ]]; then
                     fail "Selection needs <a> == <b> or <a> != <b>"
                 fi
                 find_end "$i" "$last"
@@ -209,6 +210,13 @@ run () {
                 a=$result
                 value_of "$right"
                 b=$result
+                matched="no"
+                if [[ "$op" == "==" && "$a" == "$b" ]]; then
+                    matched="yes"
+                fi
+                if [[ "$op" == "!=" && "$a" != "$b" ]]; then
+                    matched="yes"
+                fi
                 find_else "$i" $((end_at - 1))
                 then_last=$((end_at - 1))
                 if [[ $else_at -ne -1 ]]; then
@@ -222,7 +230,7 @@ run () {
                 i=$end_at
             ;;
             ask)
-                name=${args:0}
+                read -r name _ <<<"$args"
                 if [[ -z $name ]]; then
                     fail "usage, ask <name>"
                 fi
@@ -232,7 +240,7 @@ run () {
                 vars[$name]="$input"
             ;;
             else)
-                fail "unexpected if in statement"
+                fail "unexpected else"
             ;;
             *)
                 fail "unknown command: $cmd"
