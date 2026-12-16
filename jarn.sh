@@ -199,9 +199,13 @@ run () {
             ;;
             if)
                 read -r left op right _ <<<"$args"
-                if [[ "$op" != "==" && "$op" != "!=" ]]; then
-                    fail "Selection needs <a> == <b> or <a> != <b>"
-                fi
+                case "$op" in
+                    "=="|"!="|"<"|">"|"<="|">=")
+                    ;;
+                    *)
+                        fail "Selection needs valid op"
+                    ;;
+                esac
                 find_end "$i" "$last"
                 if [[ end_at -eq -1 ]]; then
                     fail "if has no end"
@@ -210,11 +214,32 @@ run () {
                 a=$result
                 value_of "$right"
                 b=$result
+                if [[ "$op" != "==" && "$op" != "!=" ]]; then
+                    if [[ ! "$a" =~ $num_re ]]; then
+                        fail "not a number"
+                    fi
+                if [[ ! "$b" =~ $num_re ]]; then
+                       fail "not a number"
+                    fi
+                fi
                 matched="no"
                 if [[ "$op" == "==" && "$a" == "$b" ]]; then
                     matched="yes"
                 fi
                 if [[ "$op" == "!=" && "$a" != "$b" ]]; then
+                    matched="yes"
+                fi
+
+                if [[ "$op" == "<" && "$a" -lt "$b" ]]; then
+                    matched="yes"
+                fi
+                if [[ "$op" == ">" && "$a" -gt "$b" ]]; then
+                    matched="yes"
+                fi
+                if [[ "$op" == "<=" && "$a" -le "$b" ]]; then
+                    matched="yes"
+                fi
+                if [[ "$op" == ">=" && "$a" -ge "$b" ]]; then
                     matched="yes"
                 fi
                 find_else "$i" $((end_at - 1))
