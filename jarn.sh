@@ -165,11 +165,27 @@ run () {
                     current="${vars[$name]}"
                     if [[ "$amount" =~ $num_re ]]; then
                         if [[ "$current" =~ $num_re ]]; then
-                            if [[ $cmd == "add" ]]; then
-                                new=$((current + amount))
-                            else
-                                new=$((current-amount))
-                            fi
+                            case "$cmd" in 
+                                add)
+                                    new=$(($current + $amount))
+                                ;;
+                                sub)
+                                    new=$(($current - $amount))
+                                ;;
+                                mul)
+                                    new=$(($current * $amount))
+                                ;;
+                                div|mod)
+                                    if [[ $amount -eq 0 ]]; then
+                                        fail "can't divide by 0"
+                                    fi
+                                    if [[ "$cmd" == "div" ]]; then
+                                        new=$(( $current / $amount ))
+                                    else
+                                        new=$(( $current % $amount ))
+                                    fi
+                                ;;
+                            esac
                             vars[$name]="$new"
                         else
                             fail "variable $name is not a number"
