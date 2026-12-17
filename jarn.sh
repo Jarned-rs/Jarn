@@ -70,7 +70,7 @@ find_else () {
     else_at="-1"
     for (( j = start + 1; j <= stop; j++ )); do
         read -r word _ <<<"${program[$j]}"
-        case $word in
+        case "$word" in
             repeat|if)
                 depth=$((depth + 1))
             ;;
@@ -154,7 +154,7 @@ run () {
                 fi
                 vars[$name]="$value"
                 ;;
-            add|sub)
+            add|sub|mul|div|mod)
                 read -r name amount <<<"$args"
                 if [[ -z $name ]]; then
                     fail "invalid variable"
@@ -223,7 +223,7 @@ run () {
                     ;;
                 esac
                 find_end "$i" "$last"
-                if [[ end_at -eq -1 ]]; then
+                if [[ $end_at -eq -1 ]]; then
                     fail "if has no end"
                 fi
                 value_of "$left"
@@ -232,11 +232,11 @@ run () {
                 b=$result
                 if [[ "$op" != "==" && "$op" != "!=" ]]; then
                     if [[ ! "$a" =~ $num_re ]]; then
-                        fail "not a number"
+                        fail "not a number: $a"
                     fi
-                if [[ ! "$b" =~ $num_re ]]; then
-                       fail "not a number"
-                    fi
+                    if [[ ! "$b" =~ $num_re ]]; then
+                        fail "not a number: $b"
+                        fi
                 fi
                 matched="no"
                 if [[ "$op" == "==" && "$a" == "$b" ]]; then
@@ -273,7 +273,7 @@ run () {
             ask)
                 read -r name _ <<<"$args"
                 if [[ -z $name ]]; then
-                    fail "usage, ask <name>"
+                    fail "usage: ask <name>"
                 fi
                 if ! read -r -p "$name? " input; then
                     fail "no input"

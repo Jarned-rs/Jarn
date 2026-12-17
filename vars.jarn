@@ -1,39 +1,11 @@
-set x 5
-if $x != 6
-    print different
-end
-if $x == 5
-    print yes
-else
-    print no
-end
-if $x == 6
-    print yes
-else
-    print no
-end
-if $x == 5
-    print only
-end
-if $x == 6
-    print two
-else
-    print three
-end
-repeat 2
-    if $x == 5
-        print a
-    else
-        print b
-    end
-end
-if $x == 5
-    if $x == 6
-        print p
-    else
-        print q
-    end
-else
-    print r
-end
-print done
+set x 7
+mul x 3
+print $x
+div x 2
+print $x
+mod x 4
+print $x
+sub x 5
+print $x
+div x 2
+print $x
