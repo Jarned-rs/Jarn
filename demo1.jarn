@@ -1,39 +1,56 @@
-set x 5
-if $x != 6
-    print different
+#Demo 1 - variables, maths, repeat, if/else, nesting
+#run command = ./jarn.sh demo1.jarn
+
+print Variables and Maths
+set name Ada
+set score 7
+print Hello $name, your score is $score
+add score 3
+print after add $score
+mul score 4
+print after mul $score
+sub score 5
+print after sub $score
+div score 5
+print after div $score
+mod score 4
+print after mod $score
+
+print Repeat
+set total 0
+repeat 4
+    add total 5
+    print running total $total
 end
-if $x == 5
-    print yes
+
+print If/Else/Comparisonsons
+set x 10
+if $x > 5
+    print x is bigger than 5
 else
-    print no
+if $x == 10
+    print x is exactly 10
 end
-if $x == 6
-    print yes
+if $x != 10
+    print never shown
 else
-    print no
+    print x is not different from 10
 end
-if $x == 5
-    print only
-end
-if $x == 6
-    print two
+if $x <= 9
+    print never shown
 else
-    print three
+    print x is above 9
 end
-repeat 2
-    if $x == 5
-        print a
+
+print Nesting
+set i 0
+repeat 3
+    add i 1
+    if $i == 2
+        print i is 2
     else
-        print b
+        print i is $i
     end
 end
-if $x == 5
-    if $x == 6
-        print p
-    else
-        print q
-    end
-else
-    print r
-end
-print done
+
+print Done
