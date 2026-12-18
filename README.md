@@ -1,20 +1,21 @@
 # Jarn
 A basic programming language made using bash with the simple functions. It taught me a lot about bash as a language while also making me hate bash.
 
-# Requirements
+## Requirements
 - Bash 4 or newer (mapfiles)
 - LF line endings (the gitattributes should do this already)
 
-# Install and Run
+## Install and Run
 **To install, run the command:**
     git clone https://github.com/Jarned-rs/Jarn
+    cd Jarn
     chmod +x jarn.sh
     ./jarn.sh (either demo1.jarn or demo2.jarn)
 
-# Screenshot
+## Screenshot
 <img width="452" height="272" alt="Screenshot 2026-12-18 at 21 13 10" src="https://github.com/user-attachments/assets/b7590286-81a2-459f-92d5-a520e0341b3e" />
 
-# Functions/Features
+## Functions/Features
 | Command | What it does | Example |
 |---|---|---|
 | `print text` | Shows text. Any word written `$name` is replaced by that variable's value. | `print Hello $name` |
@@ -35,7 +36,7 @@ A basic programming language made using bash with the simple functions. It taugh
 
 Blocks can be nested (if/else/while/repeat)
 
-# How it works
+## How it works
  - "jarn.sh" loads the whole program into the an array with "mapfile", one line per slot.
  - "run" executes a range of lines. For a block, it calls itself on the lines inside it.
  - "find_end" finds the end that matches a block by counting depth
