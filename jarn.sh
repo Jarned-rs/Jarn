@@ -49,25 +49,33 @@ condition () {
         ;;
     esac
     value_of "$left"
-    $a = $result
+    a="$result"
     value_of "$right"
-    $b = $result
+    b="$result"
+    if [[ "$op" != "==" && "$op" != "!=" ]]; then
+        if [[ ! "$a" =~ $num_re ]]; then
+            fail "$a is not a number"
+        fi
+        if [[ ! "$b" =~ $num_re ]]; then
+            fail "$b is not a number"
+        if
+    fi
     if [[ "$op" == "==" && "$a" == "$b" ]]; then
         matched="yes"
     fi
     if [[ "$op" == "!=" && "$a" != "$b" ]]; then
         matched="yes"
     fi
-    if [[ "$op" == "<" && "$a" < "$b" ]]; then
+    if [[ "$op" == "<" && "$a" -lt "$b" ]]; then
         matched="yes"
     fi
-    if [[ "$op" == ">" && "$a" > "$b" ]]; then
+    if [[ "$op" == ">" && "$a" -gt "$b" ]]; then
         matched="yes"
     fi
-    if [[ "$op" == "<=" && "$a" <= "$b" ]]; then
+    if [[ "$op" == "<=" && "$a" -le "$b" ]]; then
         matched="yes"
     fi
-    if [[ "$op" == ">=" && "$a" >= "$b" ]]; then
+    if [[ "$op" == ">=" && "$a" -ge "$b" ]]; then
         matched="yes"
     fi
 }
@@ -78,7 +86,7 @@ expand_text () {
     local w
     local out=""
     read -ra words <<<"$text"
-    for w in ${words[@]}; do
+    for w in "${words[@]}"; do
         value_of "$w"
         if [[ -z "$out" ]]; then
             out="$result"
@@ -194,12 +202,13 @@ run () {
                 ;;
             set)
                 read -r name value <<<"$args"
-                if [[ -z $name || -z $value ]]; then
+                if [[ -z  $name|| -z $value ]]; then
                     fail "invalid variable declaration"
                 fi
-                vars[$name]="$value"
+                expand_text "$value"
+                vars[$name]="$expanded"
                 ;;
-            add|sub)
+            add|sub|mod|mul|divs)
                 read -r name amount <<<"$args"
                 if [[ -z $name ]]; then
                     fail "invalid variable"
@@ -334,7 +343,7 @@ run () {
                 if [[ end_at -eq -1 ]]; then
                     fail "while has no matching end"
                 fi
-                loops = 0
+                loops=0
                 condition "$left" "$op" "$right" 
                 while [[ "$matched" == "yes" ]]; do
                     loops=$((loops + 1))
@@ -346,6 +355,16 @@ run () {
                     condition "$left" "$op" "$right"
                 done
                 i="$end_at"
+            ;;
+            exit)
+                read -r n _ <<<"$args"
+                if [[ -z "$n" ]]; then
+                    exit 0
+                fi
+                if [[ ! "$n" =~ $int_re ]]; then
+                    fail "exit needs a whole number"
+                fi
+                exit "$n"
             ;;
             *)
                 fail "unknown command: $cmd"
