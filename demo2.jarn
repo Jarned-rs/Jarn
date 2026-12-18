@@ -1,0 +1,40 @@
+#demo 2 - input, while loops, nested loops, exit
+#run = ./jarn.sh 
+
+print Input
+ask name
+ask limit
+print Hello $name counting to $limit
+
+print While Loop
+set n 0
+while $n < $limit
+    add n 1
+    print counting $n
+end
+
+print Countdown
+set left $limit
+while $left > 0
+    print $left
+    sub left 1
+end
+print Lift Off!
+
+print Nested Loops
+set row 0
+while $row < 2
+    add row 1
+    set col 0
+    while $col < 3
+        add col 1
+        print row $row col $col
+    end
+end
+
+print Exit
+if $limit > 2
+    print limit is above 2 so we stop early
+    exit
+end 
+print This line only appears if limit is 2 or less

@@ -58,7 +58,7 @@ condition () {
         fi
         if [[ ! "$b" =~ $num_re ]]; then
             fail "$b is not a number"
-        if
+        fi
     fi
     if [[ "$op" == "==" && "$a" == "$b" ]]; then
         matched="yes"

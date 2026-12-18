@@ -4,7 +4,7 @@
 print Variables and Maths
 set name Ada
 set score 7
-print Hello $name, your score is $score
+print Hello $name your score is $score
 add score 3
 print after add $score
 mul score 4
@@ -23,12 +23,11 @@ repeat 4
     print running total $total
 end
 
-print If/Else/Comparisonsons
+print If/Else/Comparisons
 set x 10
 if $x > 5
     print x is bigger than 5
-else
-if $x == 10
+else $x == 10
     print x is exactly 10
 end
 if $x != 10
