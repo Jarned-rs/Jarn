@@ -37,6 +37,58 @@ value_of () {
     fi
 }
 
+condition () {
+    local left="$1" op="$2" right="$3"
+    local a b
+    matched="no"
+    case "$op" in
+        "=="|"!="|"<"|">"|"<="|">=")
+        ;;
+        *)
+            fail "operation needs valid op"
+        ;;
+    esac
+    value_of "$left"
+    $a = $result
+    value_of "$right"
+    $b = $result
+    if [[ "$op" == "==" && "$a" == "$b" ]]; then
+        matched="yes"
+    fi
+    if [[ "$op" == "!=" && "$a" != "$b" ]]; then
+        matched="yes"
+    fi
+    if [[ "$op" == "<" && "$a" < "$b" ]]; then
+        matched="yes"
+    fi
+    if [[ "$op" == ">" && "$a" > "$b" ]]; then
+        matched="yes"
+    fi
+    if [[ "$op" == "<=" && "$a" <= "$b" ]]; then
+        matched="yes"
+    fi
+    if [[ "$op" == ">=" && "$a" >= "$b" ]]; then
+        matched="yes"
+    fi
+}
+
+expand_text () {
+    local text="$1"
+    local -a words
+    local w
+    local out=""
+    read -ra words <<<"$text"
+    for w in ${words[@]}; do
+        value_of "$w"
+        if [[ -z "$out" ]]; then
+            out="$result"
+        else
+            out="$out $result"
+        fi
+        done
+        expanded="$out"
+}
+
 #find end function to allow multiple repeats/ifs within one repeat/if
 find_end () {
     local start="$1" last="$2"
@@ -47,7 +99,7 @@ find_end () {
     for (( j = start + 1; j <= last; j++ )); do
         read -r word _ <<<"${program[$j]}"
         case "$word" in
-            repeat|if)
+            repeat|if|while)
                 depth=$((depth + 1))
             ;;
             end)
@@ -71,7 +123,7 @@ find_else () {
     for (( j = start + 1; j <= stop; j++ )); do
         read -r word _ <<<"${program[$j]}"
         case $word in
-            repeat|if)
+            repeat|if|while)
                 depth=$((depth + 1))
             ;;
             end)
@@ -126,6 +178,7 @@ run () {
     local then_last
     local matched
     local input
+    local loops
     for (( i = first; i <= last; i++ )); do
         count=$((i+1))
         line="${program[i]}"
@@ -134,16 +187,8 @@ run () {
         #making the print function
         case "$cmd" in
             print) 
-            if [[ ${args:0:1} == "$" ]]; then
-                name="${args:1}"
-                if [[ -v vars[$name] ]]; then
-                    echo "${vars[$name]}"
-                else
-                    fail "unknown variable: $name"
-                fi
-            else
-                echo "$args"
-            fi
+                expand_text "$args"
+                echo "$expanded"
                 ;;
             ""|"#"*)
                 ;;
@@ -282,6 +327,25 @@ run () {
             ;;
             else)
                 fail "unexpected else"
+            ;;
+            while)
+                read -r left op right _ <<<"$args"
+                find_end "$i" "$last"
+                if [[ end_at -eq -1 ]]; then
+                    fail "while has no matching end"
+                fi
+                loops = 0
+                condition "$left" "$op" "$right" 
+                while [[ "$matched" == "yes" ]]; do
+                    loops=$((loops + 1))
+                    if [[ $loops -gt 10000 ]]; then
+                        fail "while ran more than 10000 times"
+                    fi
+                    run $((i + 1)) $((end_at - 1))
+                    count=$((i + 1))
+                    condition "$left" "$op" "$right"
+                done
+                i="$end_at"
             ;;
             *)
                 fail "unknown command: $cmd"
