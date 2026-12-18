@@ -1,5 +1,5 @@
 # Jarn
-A basic programming language made using bash with the simple functions.
+A basic programming language made using bash with the simple functions. It taught me a lot about bash as a language while also making me hate bash.
 
 # Requirements
 - Bash 4 or newer (mapfiles)
@@ -10,6 +10,9 @@ A basic programming language made using bash with the simple functions.
     git clone https://github.com/Jarned-rs/Jarn
     chmod +x jarn.sh
     ./jarn.sh (either demo1.jarn or demo2.jarn)
+
+# Screenshot
+<img width="452" height="272" alt="Screenshot 2026-12-18 at 21 13 10" src="https://github.com/user-attachments/assets/b7590286-81a2-459f-92d5-a520e0341b3e" />
 
 # Functions/Features
 | Command | What it does | Example |
