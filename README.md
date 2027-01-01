@@ -17,32 +17,29 @@ A basic programming language made using bash with the simple functions. It taugh
 
 ## Features
 
-- `print text`
-  - Displays text. Variables are automatically replaced with their stored values.
-<br>
-- `set name value`
-  - Stores a value in a variable.
-<br>
-- `add/sub/mul/div/mod name n`
-  - Supports basic arithmetic operations, including addition, subtraction, multiplication, division and modulo.
-<br>
-- `ask name`
-  - Reads a line of input from the user and stores it in a variable.
-<br>
-- `repeat n` `end`
-  - Runs a block of code `n` times.
-<br>
-- `while (comparison)` `end`
-  - Runs a block of code as long as the comparison is true.
-<br>
-- `if (comparison)` `else` `end`
-  - Runs a block if the comparison is true. The `else` section is optional.
-<br>
-- `exit` `exit n`
-  - Ends the program. The optional number specifies the exit code.
-<br>
+- `print text`  
+  Displays text. Variables are automatically replaced with their stored values.
 
-Blocks can be nested (if/else/while/repeat).
+- `set name value`  
+  Stores a value in a variable.
+
+- `add/sub/mul/div/mod name n`  
+  Supports basic arithmetic operations, including addition, subtraction, multiplication, division and modulo.
+
+- `ask name`  
+  Reads a line of input from the user and stores it in a variable.
+
+- `repeat n` `end`  
+  Runs a block of code `n` times.
+
+- `while (comparison)` `end`  
+  Runs a block of code as long as the comparison is true.
+
+- `if (comparison)` `else` `end`  
+  Runs a block if the comparison is true. The `else` section is optional.
+
+- `exit` `exit n`  
+  Ends the program. The optional number specifies the exit code.
 
 **Comparison Operators**
 ==, !=, <, >, <=, >=. Either side can be a plain value or a $variable. == and != compare text. The other four need whole numbers.
