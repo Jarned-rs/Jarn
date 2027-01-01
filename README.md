@@ -7,29 +7,39 @@ A basic programming language made using bash with the simple functions. It taugh
 
 ## Install and Run
 **To install, run the command:**
-    git clone https://github.com/Jarned-rs/Jarn
-    cd Jarn
-    chmod +x jarn.sh
-    ./jarn.sh (either demo1.jarn or demo2.jarn)
+    `git clone https://github.com/Jarned-rs/Jarn`
+    `cd Jarn`
+    `chmod +x jarn.sh`
+    `./jarn.sh (either demo1.jarn or demo2.jarn)`
 
 ## Screenshot
 <img width="452" height="272" alt="Screenshot 2026-12-18 at 21 13 10" src="https://github.com/user-attachments/assets/b7590286-81a2-459f-92d5-a520e0341b3e" />
 
-## Functions/Features
-| Command | What it does | Example |
-|---|---|---|
-| `print text` | Shows text. Any word written `$name` is replaced by that variable's value. | `print Hello $name` |
-| `set name value` | Stores a value in a variable. The value can contain `$variables`. | `set msg Hi $name` |
-| `add name n` | Adds a whole number to a variable. | `add score 3` |
-| `sub name n` | Subtracts a whole number. | `sub score 1` |
-| `mul name n` | Multiplies. | `mul score 2` |
-| `div name n` | Whole-number division (the remainder is dropped). | `div score 2` |
-| `mod name n` | Remainder after division. | `mod score 4` |
-| `ask name` | Reads a line typed by the user into a variable. | `ask name` |
-| `repeat n` ... `end` | Runs the block `n` times. | `repeat 3` |
-| `while a op b` ... `end` | Runs the block for as long as the comparison is true. | `while $x < 10` |
-| `if a op b` ... `else` ... `end` | Runs one block or the other. `else` is optional. | `if $x == 5` |
-| `exit` or `exit n` | Stops the program, with exit code 0 or `n`. | `exit 3` |
+## Functions
+
+- `print text`
+- Shows the text in the display. Variables get replaced by their stored value. 
+<br>. 
+- `set name value`
+- Stores the value in the "name" variable
+<br>. 
+- `add/sub/mul/div/mod name n`
+- Adds, subtracts, multiplies, divides (dropped remainder) and gives remainder (mod)
+<br>. 
+- `ask name` \
+- Reads the input from the user and stores it in a variable
+<br>.
+- `repeat n` `end`
+- Runs the block of code "n" amount of times
+<br>.
+- `while (comparison)` `end`
+- Runs the block of code as long as the comparison is true
+<br>.
+- `if (comparison)` `else` `end`
+- Runs the block if the comparison is true (else not needed every time)
+<br>
+- `exit` `exit 1`
+- Ends the program, the number assigns an exit code.
 
 **Comparison Operators**
 ==, !=, <, >, <=, >=. Either side can be a plain value or a $variable. == and != compare text. The other four need whole numbers.
@@ -48,4 +58,4 @@ Blocks can be nested (if/else/while/repeat)
  ## Limitations
  - Whole numbers only! (no decimals)
  - Two variables cannot be added/multiplied/ect.
- -  No user-definied functions and no "elif"
+ - No user-definied functions and no "elif"
