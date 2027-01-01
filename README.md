@@ -19,27 +19,28 @@ A basic programming language made using bash with the simple functions. It taugh
 
 - `print text`
 - Shows the text in the display. Variables get replaced by their stored value. 
-<br>. 
+<br>  
 - `set name value`
 - Stores the value in the "name" variable
-<br>. 
+<br>   
 - `add/sub/mul/div/mod name n`
 - Adds, subtracts, multiplies, divides (dropped remainder) and gives remainder (mod)
-<br>. 
+<br>  
 - `ask name` \
 - Reads the input from the user and stores it in a variable
-<br>.
+<br> 
 - `repeat n` `end`
 - Runs the block of code "n" amount of times
-<br>.
+<br> 
 - `while (comparison)` `end`
 - Runs the block of code as long as the comparison is true
-<br>.
+<br> 
 - `if (comparison)` `else` `end`
 - Runs the block if the comparison is true (else not needed every time)
-<br>
+<br>   
 - `exit` `exit 1`
 - Ends the program, the number assigns an exit code.
+<br> 
 
 **Comparison Operators**
 ==, !=, <, >, <=, >=. Either side can be a plain value or a $variable. == and != compare text. The other four need whole numbers.
