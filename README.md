@@ -15,32 +15,34 @@ A basic programming language made using bash with the simple functions. It taugh
 ## Screenshot
 <img width="452" height="272" alt="Screenshot 2026-12-18 at 21 13 10" src="https://github.com/user-attachments/assets/b7590286-81a2-459f-92d5-a520e0341b3e" />
 
-## Functions
+## Features
 
 - `print text`
-- Shows the text in the display. Variables get replaced by their stored value. 
-<br>  
+  - Displays text. Variables are automatically replaced with their stored values.
+<br>
 - `set name value`
-- Stores the value in the "name" variable
-<br>   
+  - Stores a value in a variable.
+<br>
 - `add/sub/mul/div/mod name n`
-- Adds, subtracts, multiplies, divides (dropped remainder) and gives remainder (mod)
-<br>  
-- `ask name` \
-- Reads the input from the user and stores it in a variable
-<br> 
+  - Supports basic arithmetic operations, including addition, subtraction, multiplication, division and modulo.
+<br>
+- `ask name`
+  - Reads a line of input from the user and stores it in a variable.
+<br>
 - `repeat n` `end`
-- Runs the block of code "n" amount of times
-<br> 
+  - Runs a block of code `n` times.
+<br>
 - `while (comparison)` `end`
-- Runs the block of code as long as the comparison is true
-<br> 
+  - Runs a block of code as long as the comparison is true.
+<br>
 - `if (comparison)` `else` `end`
-- Runs the block if the comparison is true (else not needed every time)
-<br>   
-- `exit` `exit 1`
-- Ends the program, the number assigns an exit code.
-<br> 
+  - Runs a block if the comparison is true. The `else` section is optional.
+<br>
+- `exit` `exit n`
+  - Ends the program. The optional number specifies the exit code.
+<br>
+
+Blocks can be nested (if/else/while/repeat).
 
 **Comparison Operators**
 ==, !=, <, >, <=, >=. Either side can be a plain value or a $variable. == and != compare text. The other four need whole numbers.
